@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using PresentationLayer.Controllers.Classes;
 using Microsoft.OpenApi.Models;
+using BusinessLayer.Client;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
@@ -50,6 +51,8 @@ builder.Services.AddScoped<IRoomsService, RoomsService>();
 builder.Services.AddScoped<IInvitationsRepository, InvitationsRepository>();
 builder.Services.AddScoped<IInvitationsService, InvitationsService>();
 builder.Services.AddScoped<TokenService>();
+//var key = "REDACTED";
+builder.Services.AddScoped<GeminiApiClientService>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
