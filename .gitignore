@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.publishSettings
+**/Properties/PublishProfiles/
+appsettings.*.local.json
+.env
+.DS_Store

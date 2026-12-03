@@ -1,6 +1,7 @@
 ﻿using BusinessLayer.Models.ContentRequest;
 using BusinessLayer.Models.ContentResponse;
 using DataAccessLayer;
+using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
 using System.Text;
 
@@ -15,14 +16,17 @@ public class GeminiApiClientService
     // this the user id of the AI user in the database 
     // please don't change it
     private readonly int AI_USER_ID = 9;
-    string _apiKey;
+    private readonly string _apiKey;
 
     public GeminiApiClientService(
         ISkillsRepository skillsRepository,
         IRoomsService roomsService,
-        IMessagesRepository messagesRepository)
+        IMessagesRepository messagesRepository,
+        IConfiguration configuration)
     {
-        //_apiKey = key;
+        _apiKey = configuration["OpenAI:Key"] is { Length: > 0 } key
+            ? key
+            : throw new InvalidOperationException("OpenAI:Key (Gemini API key) is not configured");
         _httpClient = new HttpClient();
         _skillsRepository = skillsRepository;
         _roomsService = roomsService;
@@ -77,9 +81,7 @@ public class GeminiApiClientService
 
     private async Task<string> SendToAi(string message)
     {
-        var key = "REDACTED";
-
-        string url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={key}";
+        string url = $"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={_apiKey}";
 
         var request = new ContentRequest
         {
